@@ -44,7 +44,7 @@ Open-source and local LLM model repositories are often treated like inert data f
   - *Chat Template Inspector:* Line-numbered threat highlighting, **Reveal Invisible Unicode** toggle with decoded Tag-block payloads, AST/token summary, and **Canonical Diff** against official templates.
   - *Pickle Opcode Disassembler:* Pure-static byte-offset disassembly with *Suspicious Opcodes Only* vs *Full Disassembly* toggle.
   - *GGUF & SafeTensors Structure Inspector:* Header validity, KV metadata tables, tensor offset bounds, and one-click jump from embedded GGUF chat templates straight into the Template Inspector.
-- **Built-in Attack Lab:** 8 realistic malicious local-LLM fixtures + 3 clean benign models runnable in one click, plus a **Full Verification Suite** matrix (`11/11 Verified · 0 False Positives`).
+- **Built-in Demo Lab (Sample Tests):** 8 realistic malicious local-LLM fixtures + 3 clean benign models runnable in memory (separate from your local models), plus a **Full Verification Suite** matrix (`11/11 Verified · 0 False Positives`).
 - **Allowlist, Policy Engine & Scan History:** Switch between `Strict Production`, `Balanced Local Dev`, and `Audit Only` presets with live verdict re-evaluation, pin custom template SHA-256 hashes, manage scoped rule suppressions, and compare any two historical scans side-by-side.
 - **Audit-Ready Exports & Safe Template Sanitizer:** Export **SARIF 2.1.0** (GitHub Code Scanning), **Structured JSON**, and **Executive Markdown** reports, copy prioritized remediation snippets, and strip invisible Unicode payloads from chat templates in one click.
 
