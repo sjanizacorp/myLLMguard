@@ -37,7 +37,9 @@ Open-source and local LLM model repositories are often treated like inert data f
 
 ## Key Capabilities
 
-- **Instant Scan Workbench (Web UI):** Upload files/folders, scan local disk paths directly (streaming GGUF/SafeTensors headers without copying gigabytes of weights), or paste snippets for sub-second inspection. Dark & Light themes included, 100% offline.
+- **Instant Scan Workbench (Modern Web UI):** Clean Light Mode default + true-obsidian Dark Mode toggle, 100% offline. Upload files/folders, scan local disk paths directly (streaming GGUF/SafeTensors headers without copying gigabytes of weights), or paste snippets for sub-second inspection.
+- **Model Identity & Clear Inline Explanations:** Every scan displays a prominent **Model Under Test** banner (model name, architecture/format, source type, size, and path) alongside readable **Finding Cards** explaining *Why This Matters*, *How To Fix*, and exact *Evidence* right on the screen.
+- **One-Click Remediation with Automatic Backup:** Fix detected issues in one click (strip invisible Unicode smuggling, replace poisoned chat templates, disable `trust_remote_code`/`auto_map`, sanitize `Modelfile`s, or quarantine dangerous pickle binaries)—with an optional **Backup model before making any changes** checkbox enabled by default and automatic post-fix re-scanning.
 - **Deep Inspector Suite:**
   - *Chat Template Inspector:* Line-numbered threat highlighting, **Reveal Invisible Unicode** toggle with decoded Tag-block payloads, AST/token summary, and **Canonical Diff** against official templates.
   - *Pickle Opcode Disassembler:* Pure-static byte-offset disassembly with *Suspicious Opcodes Only* vs *Full Disassembly* toggle.
