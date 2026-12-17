@@ -37,9 +37,15 @@ Open-source and local LLM model repositories are often treated like inert data f
 
 ## Key Capabilities
 
-- **Instant Scan Workbench (Modern Web UI):** Clean Light Mode default + true-obsidian Dark Mode toggle, 100% offline. Upload files/folders, scan local disk paths directly (streaming GGUF/SafeTensors headers without copying gigabytes of weights), or paste snippets for sub-second inspection.
-- **Model Identity & Clear Inline Explanations:** Every scan displays a prominent **Model Under Test** banner (model name, architecture/format, source type, size, and path) alongside readable **Finding Cards** explaining *Why This Matters*, *How To Fix*, and exact *Evidence* right on the screen.
-- **One-Click Remediation with Automatic Backup:** Fix detected issues in one click (strip invisible Unicode smuggling, replace poisoned chat templates, disable `trust_remote_code`/`auto_map`, sanitize `Modelfile`s, or quarantine dangerous pickle binaries)—with an optional **Backup model before making any changes** checkbox enabled by default and automatic post-fix re-scanning.
+- **Instant Scan Workbench (Modern Web UI):** Clean Light Mode default + true-obsidian Dark Mode toggle, 100% offline. Upload files/folders, scan local disk paths directly (streaming GGUF/SafeTensors headers without copying gigabytes of weights), paste snippets, or scan remote Hugging Face repos before downloading.
+- **Pre-Download Hugging Face Hub Scanning (`hf://org/repo`):** Inspect remote Hugging Face repositories *before* downloading multi-gigabyte weights—fetches only configs, chat templates, Python scripts, and READMEs, peeks `.gguf`/`.safetensors` headers via HTTP `Range` requests (first 256 KiB), and warns on legacy pickle `.bin`/`.pt` weights.
+- **Local Model Auto-Discovery & Per-Model Grouping:** Automatically detects installed local model stores (`~/.ollama/models`, `~/.cache/huggingface/hub`, LM Studio) with one-click scan chips, resolves Ollama `sha256-...` blobs back to human-readable model names (`llama3.2:latest`, `qwen2.5:7b`) with their associated SHA file, and groups multi-model scans into collapsible per-model cards.
+- **Model Identity & Clear Inline Explanations:** Every scan displays a prominent **Model Under Test** banner (model name, architecture/format, associated SHA file/SHA-256, source type, size, and path) alongside readable **Finding Cards** explaining *Why This Matters*, *How To Fix*, and exact *Evidence* right on the screen.
+- **One-Click Remediation with Automatic Backup:** Fix detected issues in one click (strip invisible Unicode smuggling, replace poisoned chat templates, disable `trust_remote_code`/`auto_map`, sanitize `Modelfile`s, or quarantine dangerous pickle binaries)—with an optional **Backup model before making any changes** checkbox enabled by default, automatic post-fix re-scanning, and built-in protection refusing in-place mutation of content-addressed Ollama `sha256-*` blobs.
+- **Hardened Static Engines & Localhost Security:**
+  - *Pickle VM Stack/Memo Simulation + Safe ML Allowlist:* Tracks `PUT`/`MEMOIZE`/`BINGET` + `STACK_GLOBAL`, flags non-allowlisted callables, and fails closed on opcode-cap padding evasion.
+  - *Jinja2 Anti-Obfuscation:* Detects dynamic `|attr(...)` chains, string-concatenation/hex/Unicode/reverse bypasses, subscripted gadgets, and deeply nested loop DoS.
+  - *CSRF & DNS-Rebinding Protection:* `myllmguard serve` enforces strict `Host`/`Origin`/`Sec-Fetch-Site` validation and a per-launch `X-MyLLMguard-Token` CSRF header on all write/scan API calls.
 - **Deep Inspector Suite:**
   - *Chat Template Inspector:* Line-numbered threat highlighting, **Reveal Invisible Unicode** toggle with decoded Tag-block payloads, AST/token summary, and **Canonical Diff** against official templates.
   - *Pickle Opcode Disassembler:* Pure-static byte-offset disassembly with *Suspicious Opcodes Only* vs *Full Disassembly* toggle.
@@ -52,18 +58,44 @@ Open-source and local LLM model repositories are often treated like inert data f
 
 ## Installation
 
-**Requirements:** Python 3.9 or higher. No external packages required.
+**Requirements:** Python 3.9 or higher. Zero third-party dependencies.
 
-### Install directly from GitHub Releases (Recommended)
+### Option 1: Install with `pip` / `pip3` (GitHub Release)
 
 ```bash
-pip install https://github.com/sjanizacorp/myLLMguard/releases/download/v0.2.0/myllmguard-0.2.0-py3-none-any.whl
+pip3 install https://github.com/sjanizacorp/myLLMguard/releases/download/v0.2.0/myllmguard-0.2.0-py3-none-any.whl
 ```
 
-### Or install from PyPI (once published) / local wheel
+To upgrade an existing install:
 
 ```bash
-pip install dist/myllmguard-0.2.0-py3-none-any.whl
+pip3 install --force-reinstall --no-cache-dir https://github.com/sjanizacorp/myLLMguard/releases/download/v0.2.0/myllmguard-0.2.0-py3-none-any.whl
+```
+
+### Option 2: Install or Run with `uv` / `uvx`
+
+Install globally as an isolated CLI tool with `uv`:
+
+```bash
+uv tool install https://github.com/sjanizacorp/myLLMguard/releases/download/v0.2.0/myllmguard-0.2.0-py3-none-any.whl
+```
+
+Install into an active virtual environment with `uv pip`:
+
+```bash
+uv pip install https://github.com/sjanizacorp/myLLMguard/releases/download/v0.2.0/myllmguard-0.2.0-py3-none-any.whl
+```
+
+Or run immediately without installing permanently using `uvx`:
+
+```bash
+uvx --from https://github.com/sjanizacorp/myLLMguard/releases/download/v0.2.0/myllmguard-0.2.0-py3-none-any.whl myllmguard serve
+```
+
+### Option 3: Install from a Downloaded Wheel
+
+```bash
+pip3 install dist/myllmguard-0.2.0-py3-none-any.whl
 ```
 
 ---
