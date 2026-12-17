@@ -1,1 +1,1 @@
-4dd5b0c634d2a3f66cc2d3ee6420391d91d5ce0d23a21f5cc9d273bc796bc014  myllmguard-0.2.3-py3-none-any.whl
+0408a35c232ae4a6b78d7d660e2538a290012bd12febbca726ae2d1270cce653  myllmguard-0.2.4-py3-none-any.whl
