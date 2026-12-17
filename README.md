@@ -37,7 +37,7 @@ Open-source and local LLM model repositories are often treated like inert data f
 
 ## Key Capabilities
 
-- **Instant Scan Workbench (Modern Web UI):** Clean Light Mode default + true-obsidian Dark Mode toggle, 100% offline. Upload files/folders, scan local disk paths directly (streaming GGUF/SafeTensors headers without copying gigabytes of weights), paste snippets, or scan remote Hugging Face repos before downloading.
+- **Instant Scan Workbench (Modern Web UI):** Clean Light Mode default + true-obsidian Dark Mode toggle, 100% offline. Upload files/folders, scan local disk paths directly (streaming GGUF/SafeTensors headers without copying gigabytes of weights), paste snippets, or scan remote Hugging Face repos before downloading—with a **live determinate progress bar** (`0% → 100%`, file counter, and active artifact ticker) in both the Web UI and CLI.
 - **Pre-Download Hugging Face Hub Scanning (`hf://org/repo`):** Inspect remote Hugging Face repositories *before* downloading multi-gigabyte weights—fetches only configs, chat templates, Python scripts, and READMEs, peeks `.gguf`/`.safetensors` headers via HTTP `Range` requests (first 256 KiB), and warns on legacy pickle `.bin`/`.pt` weights.
 - **Local Model Auto-Discovery & Per-Model Grouping:** Automatically detects installed local model stores (`~/.ollama/models`, `~/.cache/huggingface/hub`, LM Studio) with one-click scan chips, resolves Ollama `sha256-...` blobs back to human-readable model names (`llama3.2:latest`, `qwen2.5:7b`) with their associated SHA file, and groups multi-model scans into collapsible per-model cards.
 - **Model Identity & Clear Inline Explanations:** Every scan displays a prominent **Model Under Test** banner (model name, architecture/format, associated SHA file/SHA-256, source type, size, and path) alongside readable **Finding Cards** explaining *Why This Matters*, *How To Fix*, and exact *Evidence* right on the screen.
@@ -60,42 +60,42 @@ Open-source and local LLM model repositories are often treated like inert data f
 
 **Requirements:** Python 3.9 or higher. Zero third-party dependencies.
 
-### Option 1: Install with `pip` / `pip3` (GitHub Release)
+### Option 1: Install from PyPI with `pip` (Recommended)
 
 ```bash
-pip3 install https://github.com/sjanizacorp/myLLMguard/releases/download/v0.2.0/myllmguard-0.2.0-py3-none-any.whl
+pip install myllmguard
 ```
 
-To upgrade an existing install:
+Upgrade to the latest version:
 
 ```bash
-pip3 install --force-reinstall --no-cache-dir https://github.com/sjanizacorp/myLLMguard/releases/download/v0.2.0/myllmguard-0.2.0-py3-none-any.whl
+pip install --upgrade myllmguard
 ```
 
 ### Option 2: Install or Run with `uv` / `uvx`
 
-Install globally as an isolated CLI tool with `uv`:
+Install globally as a CLI tool (available in every terminal):
 
 ```bash
-uv tool install https://github.com/sjanizacorp/myLLMguard/releases/download/v0.2.0/myllmguard-0.2.0-py3-none-any.whl
+uv tool install myllmguard
 ```
 
-Install into an active virtual environment with `uv pip`:
+Or run immediately with zero installation:
 
 ```bash
-uv pip install https://github.com/sjanizacorp/myLLMguard/releases/download/v0.2.0/myllmguard-0.2.0-py3-none-any.whl
+uvx myllmguard serve
 ```
 
-Or run immediately without installing permanently using `uvx`:
+Install inside an active virtual environment:
 
 ```bash
-uvx --from https://github.com/sjanizacorp/myLLMguard/releases/download/v0.2.0/myllmguard-0.2.0-py3-none-any.whl myllmguard serve
+uv pip install myllmguard
 ```
 
-### Option 3: Install from a Downloaded Wheel
+### Option 3: Install directly from GitHub Releases
 
 ```bash
-pip3 install dist/myllmguard-0.2.0-py3-none-any.whl
+pip3 install https://github.com/sjanizacorp/myLLMguard/releases/download/v0.2.1/myllmguard-0.2.1-py3-none-any.whl
 ```
 
 ---
@@ -185,7 +185,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install myLLMguard
-        run: pip install https://github.com/sjanizacorp/myLLMguard/releases/download/v0.2.0/myllmguard-0.2.0-py3-none-any.whl
+        run: pip install myllmguard
       - name: Scan Local Model Artifacts
         run: myllmguard scan ./models --policy "Strict Production" --format sarif --output myllmguard.sarif.json
       - name: Upload SARIF to GitHub Code Scanning
