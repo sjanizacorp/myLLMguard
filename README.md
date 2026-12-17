@@ -95,7 +95,7 @@ uv pip install myllmguard
 ### Option 3: Install directly from GitHub Releases
 
 ```bash
-pip3 install https://github.com/sjanizacorp/myLLMguard/releases/download/v0.2.9/myllmguard-0.2.9-py3-none-any.whl
+pip3 install https://github.com/sjanizacorp/myLLMguard/releases/download/v0.2.10/myllmguard-0.2.10-py3-none-any.whl
 ```
 
 ---
