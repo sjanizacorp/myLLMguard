@@ -57,13 +57,13 @@ Open-source and local LLM model repositories are often treated like inert data f
 ### Install directly from GitHub Releases (Recommended)
 
 ```bash
-pip install https://github.com/sjanizacorp/myLLMguard/releases/download/v0.1.0/myllmguard-0.1.0-py3-none-any.whl
+pip install https://github.com/sjanizacorp/myLLMguard/releases/download/v0.2.0/myllmguard-0.2.0-py3-none-any.whl
 ```
 
-### Or install from a downloaded wheel file
+### Or install from PyPI (once published) / local wheel
 
 ```bash
-pip install dist/myllmguard-0.1.0-py3-none-any.whl
+pip install dist/myllmguard-0.2.0-py3-none-any.whl
 ```
 
 ---
@@ -85,6 +85,9 @@ myllmguard serve --host 127.0.0.1 --port 8765
 ### 2. Scan Models from the CLI
 
 ```bash
+# Scan a remote Hugging Face repository BEFORE downloading weights (configs + HTTP Range header peeks only)
+myllmguard scan hf://Qwen/Qwen2.5-7B-Instruct
+
 # Scan a local Hugging Face model directory or single GGUF / Modelfile
 myllmguard scan /path/to/local-model
 
@@ -150,7 +153,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install myLLMguard
-        run: pip install https://github.com/sjanizacorp/myLLMguard/releases/download/v0.1.0/myllmguard-0.1.0-py3-none-any.whl
+        run: pip install https://github.com/sjanizacorp/myLLMguard/releases/download/v0.2.0/myllmguard-0.2.0-py3-none-any.whl
       - name: Scan Local Model Artifacts
         run: myllmguard scan ./models --policy "Strict Production" --format sarif --output myllmguard.sarif.json
       - name: Upload SARIF to GitHub Code Scanning
